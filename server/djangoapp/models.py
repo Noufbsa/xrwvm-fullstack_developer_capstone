@@ -23,3 +23,20 @@
 # - Year (IntegerField) with min value 2015 and max value 2023
 # - Any other fields you would like to include in car model
 # - __str__ method to print a car make object
+
+from django.db import models as m2
+
+class CarMake(m2.Model):
+    name = m2.CharField(max_length=100)
+    description = m2.TextField()
+    def __str__(self):
+        return self.name
+
+class CarModel(m2.Model):
+    car_make = m2.ForeignKey(CarMake, on_delete=m2.CASCADE)
+    name = m2.CharField(max_length=100)
+    type = m2.CharField(max_length=10, choices=[('SEDAN','Sedan'),('SUV','SUV'),('WAGON','Wagon')], default='SUV')
+    year = m2.IntegerField(default=2023)
+    dealer_id = m2.IntegerField(default=1)
+    def __str__(self):
+        return self.name

@@ -57,17 +57,17 @@ app.get('/fetchReviews/dealer/:id', async (req, res) => {
 });
 
 // Express route to fetch all dealerships
-app.get('/fetchDealers', async (req, res) => {
+app.get('/old_fetchDealers', async (req, res) => {
 //Write your code here
 });
 
 // Express route to fetch Dealers by a particular state
-app.get('/fetchDealers/:state', async (req, res) => {
+app.get('/old_fetchDealers/:state', async (req, res) => {
 //Write your code here
 });
 
 // Express route to fetch dealer by a particular id
-app.get('/fetchDealer/:id', async (req, res) => {
+app.get('/old_fetchDealer/:id', async (req, res) => {
 //Write your code here
 });
 
@@ -101,4 +101,17 @@ app.post('/insert_review', express.raw({ type: '*/*' }), async (req, res) => {
 // Start the Express server
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
+});
+
+app.get('/fetchDealers', async (req, res) => {
+  try { res.json(await Dealerships.find()); }
+  catch (e) { res.status(500).json({ error: 'Error fetching documents' }); }
+});
+app.get('/fetchDealers/:state', async (req, res) => {
+  try { res.json(await Dealerships.find({ state: req.params.state })); }
+  catch (e) { res.status(500).json({ error: 'Error fetching documents' }); }
+});
+app.get('/fetchDealer/:id', async (req, res) => {
+  try { res.json(await Dealerships.find({ id: req.params.id })); }
+  catch (e) { res.status(500).json({ error: 'Error fetching documents' }); }
 });

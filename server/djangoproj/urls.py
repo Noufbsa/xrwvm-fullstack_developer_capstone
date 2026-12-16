@@ -24,3 +24,10 @@ urlpatterns = [
     path('djangoapp/', include('djangoapp.urls')),
     path('', TemplateView.as_view(template_name="Home.html")),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+
+from django.urls import path as _p
+from django.views.generic import TemplateView as _TV
+urlpatterns += [_p('dealers/', _TV.as_view(template_name="index.html"))]
+urlpatterns += [_p('login/', _TV.as_view(template_name='index.html'))]
+urlpatterns += [_p('dealer/<int:dealer_id>', _TV.as_view(template_name='index.html'))]
+urlpatterns += [_p('postreview/<int:dealer_id>', _TV.as_view(template_name='index.html'))]

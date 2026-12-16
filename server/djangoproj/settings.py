@@ -136,3 +136,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 STATICFILES_DIRS = []
 
+CSRF_TRUSTED_ORIGINS = ["https://*.cognitiveclass.ai"]
+
+import os as _os
+TEMPLATES[0]['DIRS'] = list(TEMPLATES[0]['DIRS']) + [_os.path.join(str(BASE_DIR), 'frontend/build')]
+STATICFILES_DIRS = list(globals().get('STATICFILES_DIRS', [])) + [_os.path.join(str(BASE_DIR), 'frontend/build/static')]
